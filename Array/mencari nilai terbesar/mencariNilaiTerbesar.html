@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array - Mencari Nilai Terbesar</title>
+</head>
+<body>
+<script>
+// ===== ARRAY: MENCARI NILAI TERBESAR =====
+
+const n = parseInt(prompt("Masukkan banyaknya angka (n):"));
+
+if (isNaN(n) || n < 1) {
+    alert("n harus bilangan bulat minimal 1!");
+} else {
+    const angka = []; // array untuk menyimpan angka
+
+    // masukkan angka ke dalam array
+    for (let i = 0; i < n; i++) {
+        const input = parseFloat(prompt("Masukkan angka ke-" + (i + 1) + " dari " + n + ":"));
+        if (isFinite(input)) {
+            angka.push(input);
+        } else {
+            alert("Input bukan angka yang valid, dianggap 0.");
+            angka.push(0);
+        }
+    }
+
+    // cara 1: memakai loop, bandingkan setiap elemen dengan angka terbesar sementara
+    let terbesar = angka[0];
+    let posisi = 0; // posisi (index) nilai terbesar
+
+    for (let i = 1; i < angka.length; i++) {
+        if (angka[i] > terbesar) {
+            terbesar = angka[i];
+            posisi = i;
+        }
+    }
+
+    // cara 2: memakai Math.max dengan spread operator
+    const terbesarMath = Math.max(...angka);
+
+    alert(
+        "Angka yang dimasukkan: " + angka.join(", ") + "\n\n" +
+        "Nilai terbesar (loop) = " + terbesar + " (ada di index ke-" + posisi + ")\n" +
+        "Nilai terbesar (Math.max) = " + terbesarMath
+    );
+}
+</script>
+</body>
+</html>

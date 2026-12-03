@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array - Deret Fibonacci</title>
+</head>
+<body>
+<script>
+// ===== ARRAY: DERET FIBONACCI =====
+
+const n = parseInt(prompt("Masukkan jumlah suku Fibonacci (n):"));
+
+if (isNaN(n) || n < 1) {
+    alert("n harus bilangan bulat minimal 1!");
+} else {
+    const fibonacci = []; // array untuk menyimpan deret
+
+    for (let i = 0; i < n; i++) {
+        if (i === 0) {
+            fibonacci.push(0); // suku ke-1 = 0
+        } else if (i === 1) {
+            fibonacci.push(1); // suku ke-2 = 1
+        } else {
+            // suku berikutnya = jumlah dua suku sebelumnya di dalam array
+            fibonacci.push(fibonacci[i - 1] + fibonacci[i - 2]);
+        }
+    }
+
+    alert(
+        "Deret Fibonacci " + n + " suku pertama:\n" +
+        fibonacci.join(", ") + "\n\n" +
+        "Total semua suku = " + fibonacci.reduce((a, b) => a + b, 0)
+    );
+}
+</script>
+</body>
+</html>
